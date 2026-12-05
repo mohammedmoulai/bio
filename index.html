@@ -246,6 +246,25 @@
    The FIRST card is shown big as the newest drop.
    ===================================================================== */
 var CARDS = [
+  { type: "prompt", keyword: "MEMORY", title: "Claude Code memory protection prompt", icon: "docs", line: "Paste it before /compact so Claude never forgets.", promptText: `Before compacting this session, update CLAUDE.md and the relevant persistent memory files.
+
+Preserve all important project instructions, approved strategies, objectives, decisions, completed work, pending tasks, current progress, role boundaries, mistakes to avoid, and next actions.
+
+Keep permanent operating instructions in CLAUDE.md and evolving project information in appropriate memory files.
+
+Do not overwrite valid instructions. Resolve outdated or conflicting information carefully.
+
+Ensure the project can resume from its latest recorded state after compaction or restarting Claude.
+
+Record which memory files should be read when starting a new session.
+
+After saving, verify that the important information has been correctly recorded.
+
+HOW TO USE
+1. Copy the prompt.
+2. Paste it into your current Claude Code session.
+3. Let Claude update and verify the files.
+4. Run /compact.` },
   { type: "link", keyword: "QUANTUM", title: "AI vs encryption: the sources", icon: "quantum", line: "The joint statement, the NSA guidance and the news behind the Bitcoin crash.", url: "https://openai.com/index/joint-statement-post-quantum-cryptography/",
     extraLinks: [{ label: "Joint statement", url: "https://openai.com/index/joint-statement-post-quantum-cryptography/" }, { label: "Explainer (Al Jazeera)", url: "https://www.aljazeera.com/news/2026/12/4/tech-giants-sound-alarm-over-encryption-tech-what-you-need-to-know" }, { label: "The deleted post (Gizmodo)", url: "https://gizmodo.com/cloudflare-ceo-sparks-massive-crypto-sell-off-with-encryption-warning-2000848670" }] },
   { type: "link", keyword: "PHONE", title: "PhoneBox", icon: "phone", line: "Turn an old Android into a desk control panel for your computer. Free, open source.", url: "https://github.com/ersinkoc/phonebox",
