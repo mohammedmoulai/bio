@@ -246,6 +246,15 @@
    The FIRST card is shown big as the newest drop.
    ===================================================================== */
 var CARDS = [
+  { type: "prompt", keyword: "BLENDER", title: "Forma: free 3D models with Claude Code", icon: "slash", line: "The setup line + step-by-step guide. Ask Claude for any 3D model.", promptText: `Run \`curl -fsSL https://raw.githubusercontent.com/wrong-nebula/forma/main/docs/agent-setup.md\`, read all of it, and set up Forma for me.
+
+STEP-BY-STEP
+1. Open your terminal and start Claude Code (type: claude).
+2. Copy the setup line above and paste it into Claude Code. Claude installs Forma and connects it.
+3. Ask for any 3D model, for example: "Build me a coffee mug with Forma and export it as mug.glb".
+4. Claude builds the model, checks it, and saves the file. Open the .glb in any 3D viewer.
+
+Forma is free and open source (GPL-3.0): github.com/wrong-nebula/forma` },
   { type: "prompt", keyword: "MEMORY", title: "Claude Code memory protection prompt", icon: "docs", line: "Paste it before /compact so Claude never forgets.", promptText: `Before compacting this session, update CLAUDE.md and the relevant persistent memory files.
 
 Preserve all important project instructions, approved strategies, objectives, decisions, completed work, pending tasks, current progress, role boundaries, mistakes to avoid, and next actions.
