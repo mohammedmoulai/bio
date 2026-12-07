@@ -246,6 +246,31 @@
    The FIRST card is shown big as the newest drop.
    ===================================================================== */
 var CARDS = [
+  { type: "prompt", keyword: "AGENTS", title: "Safe Agent Kit: make Claude ask before risky actions", icon: "lock", line: "Free. One install prompt: asks before deletes, pushes and emails, locks secret files, logs every action.", promptText: `Set up the Safe Agent Kit for me in Claude Code.
+
+1. Make a backup copy of ~/.claude/settings.json (if it exists) called settings.backup.json.
+2. MERGE the settings below into ~/.claude/settings.json. Do not delete anything I already have: add these rules to my existing "permissions" and "hooks".
+3. Show me the final file, then tell me in plain words what is now protected.
+
+{
+  "permissions": {
+    "ask": ["Bash(rm *)", "Bash(git push *)", "Bash(curl *)", "Bash(wget *)", "mcp__*"],
+    "deny": ["Read(**/.env)", "Read(**/.env.*)", "Read(~/.ssh/**)", "Read(~/.aws/**)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "*", "hooks": [ { "type": "command", "command": "(tr -d '\\\\n'; echo) >> \\"$HOME/.claude/agent-actions.log\\"" } ] }
+    ]
+  }
+}
+
+HOW TO USE IT
+1. Open your terminal and start Claude Code (type: claude).
+2. Paste this whole text. Claude backs up your settings and adds the rules.
+3. Restart Claude Code. Now it asks before rm, git push, curl/wget and every MCP tool (emails, payments, CRM).
+4. See what your agent did anytime: tail -20 ~/.claude/agent-actions.log
+
+Honest limits: these are Claude Code rules, not a full sandbox. A script that opens a file by itself can still read it. For stronger protection, also turn on Claude Code's sandbox. Keep the log private.` },
   { type: "prompt", keyword: "LIBRARY", title: "find-skills: the Claude skill that finds skills", icon: "docs", line: "The install line + how to use it. Claude finds and adds the best skill for any task.", promptText: `Install the find-skills skill for me by running: npx skills add vercel-labs/skills --skill find-skills -g -a claude-code
 Then use it whenever I ask for something you don't have a skill for.
 
