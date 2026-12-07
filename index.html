@@ -246,6 +246,17 @@
    The FIRST card is shown big as the newest drop.
    ===================================================================== */
 var CARDS = [
+  { type: "prompt", keyword: "LIBRARY", title: "find-skills: the Claude skill that finds skills", icon: "docs", line: "The install line + how to use it. Claude finds and adds the best skill for any task.", promptText: `Install the find-skills skill for me by running: npx skills add vercel-labs/skills --skill find-skills -g -a claude-code
+Then use it whenever I ask for something you don't have a skill for.
+
+STEP-BY-STEP
+1. Open your terminal and start Claude Code (type: claude).
+2. Paste the prompt above. Claude installs find-skills for all your projects.
+3. Now just ask for what you want, for example: "Find a skill for writing Instagram captions and add it".
+4. Claude searches the skills directory (skills.sh), picks the best match, and installs it into ~/.claude/skills.
+
+Tip: you can also search yourself with: npx skills find [what you need]
+find-skills is free and open source (MIT): github.com/vercel-labs/skills` },
   { type: "prompt", keyword: "BLENDER", title: "Forma: free 3D models with Claude Code", icon: "slash", line: "The setup line + step-by-step guide. Ask Claude for any 3D model.", promptText: `Run \`curl -fsSL https://raw.githubusercontent.com/wrong-nebula/forma/main/docs/agent-setup.md\`, read all of it, and set up Forma for me.
 
 STEP-BY-STEP
