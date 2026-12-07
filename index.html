@@ -246,19 +246,6 @@
    The FIRST card is shown big as the newest drop.
    ===================================================================== */
 var CARDS = [
-  { type: "prompt", keyword: "AGENTS", title: "Orrerie: 545 AI tools for your agent in one link", icon: "port", line: "The setup line + step-by-step guide. Approvals, safety and budget caps included.", promptText: `Add Orrerie to Claude Code (run in your terminal, after you create a free account and an MCP key at app.orrerie.ai):
-
-claude mcp add --transport http orrerie https://mcp.orrerie.ai/u/your-workspace --header "Authorization: Bearer $ORRERIE_MCP_KEY"
-
-STEP-BY-STEP
-1. Sign up free at orrerie.ai (3,000 credits a month, no card).
-2. In the dashboard, create an MCP key and copy your workspace URL.
-3. Paste the line above into your terminal, with your own URL and key. (Claude desktop: Settings > Connectors > Add custom connector > paste the URL.)
-4. Open Claude Code and ask: "Use Orrerie to turn this invoice into JSON."
-5. Before any risky action (refunds, mass emails), add a human approval gate, and set a budget cap on the project.
-
-Keep your key private: never paste it into a chat or a public file.
-Docs: docs.orrerie.ai` },
   { type: "prompt", keyword: "LIBRARY", title: "find-skills: the Claude skill that finds skills", icon: "docs", line: "The install line + how to use it. Claude finds and adds the best skill for any task.", promptText: `Install the find-skills skill for me by running: npx skills add vercel-labs/skills --skill find-skills -g -a claude-code
 Then use it whenever I ask for something you don't have a skill for.
 
