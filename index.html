@@ -246,6 +246,28 @@
    The FIRST card is shown big as the newest drop.
    ===================================================================== */
 var CARDS = [
+  { type: "prompt", keyword: "MACHINE", title: "AI Edit Machine: Claude makes a reel every morning", icon: "clapper", line: "Free setup prompt: finds viral reels, writes a fresh script, edits the video, asks you to approve.", promptText: `Build my "AI Edit Machine" in Claude Code: a daily reel pipeline that works while I sleep and waits for my approval.
+
+My niche: [WRITE YOUR NICHE HERE]
+
+Create a folder ~/edit-machine and set up these steps:
+1. FIND: every day, collect 24 recent top-performing reels in my niche. Use a research tool I already have connected (for example a vidIQ or Apify MCP). If I have none, read the reel links I drop into inbox.txt.
+2. PICK: rank them by views compared to the creator's usual views. Keep the top 3 as references.
+3. TRANSCRIBE: get a word-by-word transcript of each one (the tool's transcript, or Whisper on my computer).
+4. BREAK DOWN: for each, mark the hook (first 3 seconds), the problem, the twist and the CTA.
+5. SCRIPT: write ONE fresh script in my style. Learn my style from the scripts I put in my-style/. Never copy someone's script word for word.
+6. PRODUCE: make the voiceover with the voice tool I have, then build the video with Remotion: motion graphics, word-by-word captions and a few soft sound effects. Check one frame every second for cut-off text or overlaps, and fix them.
+7. APPROVE: save the video, cover and caption in out/DATE/ and send me a phone notification: "Boss, should I post today's reel?" Never post anything without my yes.
+
+Then schedule it to run every day at 4:00 AM, and run it once now so I can see the first reel. Ask me before installing anything or using any paid service.
+
+HOW TO USE IT
+1. Open your terminal and start Claude Code (type: claude).
+2. Write your niche in the line above, then paste this whole text.
+3. Answer Claude's questions (which tools and voice you have). It builds the folder and the schedule.
+4. Each morning, check the notification, watch the reel, and post it yourself if you like it.
+
+Honest limits: you need your own tools for research and voice (some are paid). Your computer must be on at 4 AM for a local schedule. The first setup takes about an hour of back and forth. You stay the editor: nothing is posted without you.` },
   { type: "prompt", keyword: "AGENTS", title: "Safe Agent Kit: make Claude ask before risky actions", icon: "lock", line: "Free. One install prompt: asks before deletes, pushes and emails, locks secret files, logs every action.", promptText: `Set up the Safe Agent Kit for me in Claude Code.
 
 1. Make a backup copy of ~/.claude/settings.json (if it exists) called settings.backup.json.
