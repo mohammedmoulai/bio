@@ -246,6 +246,43 @@
    The FIRST card is shown big as the newest drop.
    ===================================================================== */
 var CARDS = [
+  { type: "prompt", keyword: "LINKS", title: "Backlink exchange: SEO backlinks from other Claude users", icon: "websites", line: "The SEO plugin (Distribb) + the exact prompt to turn on the backlink exchange in Claude. Read the honest notes first.", promptText: `STEP 1: CONNECT THE SEO PLUGIN (Distribb)
+Option A: In Claude, open the connectors / plugins directory, search "SEO" or "Distribb", and click Connect.
+Option B: Paste this into a new Claude chat:
+
+Add my Distribb MCP connector: https://distribb.io/mcp
+Setup: streamable HTTP MCP with OAuth. Send me the sign-in link and I will approve it, then keep one session for all calls.
+
+Approve the sign-in it gives you. No API key needed.
+Site: https://distribb.io/claude-seo-connector
+
+STEP 2: THE EXACT PROMPT
+Paste this into Claude once it says Distribb is connected:
+
+Turn on the backlink exchange for my site: [YOUR WEBSITE URL]
+My niche: [YOUR NICHE]
+
+Then:
+1. Confirm the exchange is active and show me how many links I will give and get each month.
+2. Only match me with real businesses in my niche. No unrelated sites.
+3. In every article you write for me, place the exchange link inside the text, where it actually helps the reader. Never in a footer or a list of links.
+4. Show me each link before it goes live, with the page it points to.
+5. Every week, report: links given, links received, which ones are live, and my credit balance.
+6. Tell me if any linking site looks low quality or off-topic, so I can remove it.
+
+HOW IT WORKS
+1. Every article Claude writes for you links to another business in the exchange, inside the text.
+2. Every link you give earns you a credit.
+3. Other members' articles link back to your site, and every link is checked to make sure it's live.
+
+WHY IT MATTERS
+Backlinko analyzed 11.8 million Google results: the #1 page had about 3.8x more backlinks than pages ranked #2 to #10. That is a correlation, not a promise of rankings.
+
+HONEST NOTES
+- It is not free: Distribb has a 3-day free trial, then Pro is $97/month (prices from distribb.io, Dec 2026).
+- Google's spam policies list "excessive link exchanges" as link spam. Distribb says it avoids direct swaps (A links to B, a different site C links to you), but any link network carries some risk. Keep it small, relevant and useful to readers.
+- The "195,000 times in Google's AI answers" result is the plugin team's own claim about their own site.
+- Good content still matters most. Links help pages that already deserve to rank.` },
   { type: "prompt", keyword: "MACHINE", title: "AI Edit Machine: Claude makes a reel every morning", icon: "clapper", line: "Free setup prompt: finds viral reels, writes a fresh script, edits the video, asks you to approve.", promptText: `Build my "AI Edit Machine" in Claude Code: a daily reel pipeline that works while I sleep and waits for my approval.
 
 My niche: [WRITE YOUR NICHE HERE]
