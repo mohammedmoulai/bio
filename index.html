@@ -246,6 +246,8 @@
    The FIRST card is shown big as the newest drop.
    ===================================================================== */
 var CARDS = [
+  { type: "link", keyword: "IPHONE", title: "xtool: build iPhone apps without a Mac", icon: "phone", line: "Free, open-source Xcode replacement. Build, sign and install iPhone apps from Windows or Linux.", url: "https://github.com/xtool-org/xtool",
+    extraLinks: [{ label: "Setup guide (Windows/Linux)", url: "https://xtool.sh/documentation/xtooldocs/installation-linux" }, { label: "xtool.sh", url: "https://xtool.sh" }] },
   { type: "prompt", keyword: "LINKS", title: "Backlink exchange: SEO backlinks from other Claude users", icon: "websites", line: "The SEO plugin (Distribb) + the exact prompt to turn on the backlink exchange in Claude. Read the honest notes first.", promptText: `STEP 1: CONNECT THE SEO PLUGIN (Distribb)
 Option A: In Claude, open the connectors / plugins directory, search "SEO" or "Distribb", and click Connect.
 Option B: Paste this into a new Claude chat:
@@ -551,7 +553,7 @@ SEND TO (5): ghost.br.09, _thebigbear0, zandron.in, official.maskup, sinnermen.e
     var extra = (c.extraLinks || []).length ? '<div class="extra">' + c.extraLinks.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " ↗</a>"; }).join("") + "</div>" : "";
     var feat = i === 0, head = "";
     if (i === 1) head = '<h2 class="sec" data-sec="link">More tools</h2>';
-    if (prompt && i > 0 && CARDS[i - 1].type !== "prompt") head = '<h2 class="sec" data-sec="prompt">Prompts &amp; guides</h2>';
+    if (prompt && i > 1 && CARDS[i - 1].type !== "prompt") head = '<h2 class="sec" data-sec="prompt">Prompts &amp; guides</h2>';
     return head + '<article class="card glass' + (prompt ? " prompt" : "") + (feat ? " feat" : "") + '" id="' + slug(c.keyword) + '" data-i="' + i + '" data-icon="' + esc(c.icon) + '">' + main +
       (feat ? '<span class="new">New · latest reel</span>' : "") + '<div class="stage"><div class="pop"><div class="obj"><div class="wob" style="--i:' + i + '">' + layers(c.icon, i) + "</div></div></div></div>" +
       '<div class="body"><span class="chip">' + esc(c.keyword) + "</span><h3>" + esc(c.title) + "</h3><p>" + esc(c.line) + "</p>" + extra +
