@@ -246,6 +246,8 @@
    The FIRST card is shown big as the newest drop.
    ===================================================================== */
 var CARDS = [
+  { type: "link", keyword: "PLUGINS", title: "4 free tools for Claude Code", icon: "slash", line: "Claude-Mem (memory across sessions), Headroom (fewer tokens), Task Observer (better skills) and ccusage (see your usage).", url: "https://github.com/thedotmack/claude-mem",
+    extraLinks: [{ label: "Headroom", url: "https://github.com/chopratejas/headroom" }, { label: "Task Observer", url: "https://github.com/rebelytics/one-skill-to-rule-them-all" }, { label: "ccusage", url: "https://github.com/ryoppippi/ccusage" }] },
   { type: "link", keyword: "IPHONE", title: "xtool: build iPhone apps without a Mac", icon: "phone", line: "Free, open-source Xcode replacement. Build, sign and install iPhone apps from Windows or Linux.", url: "https://github.com/xtool-org/xtool",
     extraLinks: [{ label: "Setup guide (Windows/Linux)", url: "https://xtool.sh/documentation/xtooldocs/installation-linux" }, { label: "xtool.sh", url: "https://xtool.sh" }] },
   { type: "prompt", keyword: "LINKS", title: "Backlink exchange: SEO backlinks from other Claude users", icon: "websites", line: "The SEO plugin (Distribb) + the exact prompt to turn on the backlink exchange in Claude. Read the honest notes first.", promptText: `STEP 1: CONNECT THE SEO PLUGIN (Distribb)
