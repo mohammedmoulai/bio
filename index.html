@@ -137,6 +137,9 @@
   .extra { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: calc(6 * var(--u)); margin-top: calc(8 * var(--u)); }
   .extra a { font: 500 calc(10.5 * var(--u))/1 var(--mono); letter-spacing: .04em; text-decoration: none; color: var(--t64); border: 1px solid rgba(255,255,255,.14); border-radius: calc(3 * var(--u)); padding: 0 calc(7 * var(--u)); min-height: 28px; display: inline-flex; align-items: center; }
   .extra a:active, .extra a:hover { color: var(--amber); border-color: rgba(255,194,74,.5); }
+  .extra.picks { flex-direction: column; gap: calc(8 * var(--u)); }
+  .extra.picks a { font: 700 calc(13 * var(--u))/1.2 var(--sans, inherit); letter-spacing: 0; color: #111; background: var(--amber); border: 0; border-radius: calc(8 * var(--u)); padding: calc(10 * var(--u)) calc(12 * var(--u)); min-height: 44px; justify-content: space-between; }
+  .extra.picks a:active, .extra.picks a:hover { color: #111; filter: brightness(1.1); }
   @media (hover: hover) { .card:hover { border-color: rgba(255,194,74,.3); } }
 
   /* newest drop: one big card */
@@ -248,8 +251,8 @@
 var CARDS = [
   { type: "link", keyword: "FREEDEV", title: "free-for-dev: free tools for developers", icon: "slash", line: "One GitHub list (145K stars) of free tiers: domains, DNS, professional email, CI/CD, AI APIs and much more.", url: "https://github.com/ripienaar/free-for-dev",
     extraLinks: [{ label: "Website", url: "https://free-for.dev/" }] },
-  { type: "link", keyword: "CERT", title: "4 free AI certificates for your CV", icon: "slash", line: "AI Fluency (Anthropic, ~4 h), AI Foundations (OpenAI, ~1 h), Intro to Generative AI (Google, 45 min), AI Fundamentals (IBM, ~10 h). Start with the shortest.", url: "https://www.skills.google/course_templates/536",
-    extraLinks: [{ label: "Anthropic AI Fluency", url: "https://anthropic.skilljar.com/ai-fluency-framework-foundations" }, { label: "OpenAI Academy", url: "https://academy.openai.com" }, { label: "IBM AI Fundamentals", url: "https://skillsbuild.org/college-students/course-catalog/artificial-intelligence-fundamentals" }] },
+  { type: "link", keyword: "CERT", title: "4 free AI certificates for your CV", icon: "slash", line: "Tap a button below to open each course. All 4 are free. Start with the shortest.", url: "#cert", picks: true,
+    extraLinks: [{ label: "1 · Anthropic: AI Fluency (~4 h)", url: "https://anthropic.skilljar.com/ai-fluency-framework-foundations" }, { label: "2 · OpenAI: AI Foundations (~1 h)", url: "https://academy.openai.com" }, { label: "3 · Google: Intro to Generative AI (45 min)", url: "https://www.skills.google/course_templates/536" }, { label: "4 · IBM: AI Fundamentals (~10 h)", url: "https://skillsbuild.org/college-students/course-catalog/artificial-intelligence-fundamentals" }] },
   { type: "link", keyword: "SCULTA", title: "Sculta: 3D modeling for AI agents", icon: "slash", line: "Open-source Rust engine under 2 MB (Blender is 953 MB). Plain-word modeling, rolls back broken steps, no GPU, MCP server.", url: "https://github.com/wrong-nebula/sculta" },
   { type: "link", keyword: "UNLEASHED", title: "OBLITERATUS: jailbroken local LLMs", icon: "slash", line: "29 open-weight models with refusals removed, GGUF for Ollama / LM Studio. Open-weight models only; big ones need a GPU.", url: "https://github.com/elder-plinius/OBLITERATUS",
     extraLinks: [{ label: "Hugging Face hub", url: "https://huggingface.co/OBLITERATUS" }, { label: "Run in browser", url: "https://huggingface.co/spaces/pliny-the-prompter/obliteratus" }] },
@@ -566,15 +569,15 @@ SEND TO (5): ghost.br.09, _thebigbear0, zandron.in, official.maskup, sinnermen.e
     var prompt = c.type === "prompt";
     var main = prompt
       ? '<button class="main" type="button" data-prompt="' + i + '"><span class="sr">Open the ' + esc(c.title) + " prompt</span></button>"
-      : '<a class="main" href="' + esc(c.url) + '" target="_blank" rel="noopener"><span class="sr">Open ' + esc(c.title) + " (new tab)</span></a>";
-    var extra = (c.extraLinks || []).length ? '<div class="extra">' + c.extraLinks.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " ↗</a>"; }).join("") + "</div>" : "";
+      : c.picks ? "" : '<a class="main" href="' + esc(c.url) + '" target="_blank" rel="noopener"><span class="sr">Open ' + esc(c.title) + " (new tab)</span></a>";
+    var extra = (c.extraLinks || []).length ? '<div class="extra' + (c.picks ? ' picks' : '') + '">' + c.extraLinks.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " ↗</a>"; }).join("") + "</div>" : "";
     var feat = i === 0, head = "";
     if (i === 1) head = '<h2 class="sec" data-sec="link">More tools</h2>';
     if (prompt && i > 1 && CARDS[i - 1].type !== "prompt") head = '<h2 class="sec" data-sec="prompt">Prompts &amp; guides</h2>';
     return head + '<article class="card glass' + (prompt ? " prompt" : "") + (feat ? " feat" : "") + '" id="' + slug(c.keyword) + '" data-i="' + i + '" data-icon="' + esc(c.icon) + '">' + main +
       (feat ? '<span class="new">New · latest reel</span>' : "") + '<div class="stage"><div class="pop"><div class="obj"><div class="wob" style="--i:' + i + '">' + layers(c.icon, i) + "</div></div></div></div>" +
       '<div class="body"><span class="chip">' + esc(c.keyword) + "</span><h3>" + esc(c.title) + "</h3><p>" + esc(c.line) + "</p>" + extra +
-      '<span class="open" aria-hidden="true">' + (prompt ? "View prompt →" : "Open →") + "</span></div></article>";
+      '<span class="open" aria-hidden="true">' + (prompt ? "View prompt →" : c.picks ? "Pick a course ↑" : "Open →") + "</span></div></article>";
   }).join("");
   var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
 
