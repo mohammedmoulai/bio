@@ -249,6 +249,10 @@
    The FIRST card is shown big as the newest drop.
    ===================================================================== */
 var CARDS = [
+  { type: "link", keyword: "AMPLIFY", title: "AWS Amplify: deploy for $0", icon: "slash", line: "Free Basic plan: 25 apps, PostgreSQL, sign-in, 100 GB transfer and 1M requests a month. Most new AWS accounts need no card. At a limit it pauses instead of billing you. Basic backends also pause after 7 days unused.", url: "https://aws.amazon.com/amplify/pricing/",
+    extraLinks: [{ label: "Pricing docs", url: "https://docs.aws.amazon.com/amplify/latest/userguide/pricing.md" }] },
+  { type: "link", keyword: "FREECODE", title: "free-claude-code: Claude Code on Nemotron for $0", icon: "slash", line: "Free, open-source proxy (AGPL). 1) Run the install script from the README  2) Open the Free Claude Code app  3) Add a free key from build.nvidia.com under Providers → NVIDIA NIM  4) Run fcc-claude. The free key is rate-limited. Not affiliated with Anthropic.", url: "https://github.com/Alishahryar1/free-claude-code",
+    extraLinks: [{ label: "NVIDIA API key", url: "https://build.nvidia.com/settings/api-keys" }] },
   { type: "link", keyword: "NEMOTRON", title: "Nemotron 3 Ultra: free setup in OpenCode", icon: "slash", line: "1) Install OpenCode: curl -fsSL https://opencode.ai/v2/install | bash  2) Get a free API key at build.nvidia.com  3) In OpenCode, pick nvidia/nemotron-3-ultra-550b-a55b. The free key is rate-limited: fine for testing, not production.", url: "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b",
     extraLinks: [{ label: "OpenCode docs", url: "https://opencode.ai/docs/" }, { label: "Weights (Hugging Face)", url: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16" }] },
   { type: "link", keyword: "ARGUS", title: "Argus: a faster Task Manager for Windows", icon: "slash", line: "Free, open-source (AGPL). 30 days of CPU history, finds which app is locking a file, and can replace Ctrl+Shift+Esc (optional, needs admin). Windows 10 22H2+ and 11.", url: "https://github.com/Ray-lea/Argus",
