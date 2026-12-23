@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT exam paper analyst prompt · Build Biz With AI</title>
+<meta name="description" content="Upload the last 7 years of question papers to ChatGPT and paste this prompt to get a table of the topics most likely to come up, why, and what type of question.">
+<style>
+  :root { --bg:#0b0b0d; --text:#f5f5f4; --muted:rgba(245,245,244,.6); --or:#ff7a1a; --green:#22c55e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:28px 18px 60px; }
+  a { color:var(--or); }
+  .kicker { font:700 12px ui-monospace,Consolas,monospace; letter-spacing:.3em; color:var(--or); }
+  h1 { font-size:30px; line-height:1.15; margin:8px 0 6px; }
+  p.lead { color:var(--muted); margin:0 0 22px; }
+  pre { background:#141418; border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:52px 18px 18px; white-space:pre-wrap; font:14px/1.7 ui-monospace,Consolas,monospace; color:var(--text); position:relative; }
+  button.copy { position:absolute; top:10px; right:10px; background:var(--or); color:#1a0d02; border:0; border-radius:20px; padding:6px 14px; font-weight:800; cursor:pointer; }
+  h2 { font-size:20px; margin:30px 0 8px; }
+  ol, ul { padding-left:22px; margin:6px 0; } li { margin:5px 0; }
+  .note { border:1px solid rgba(255,122,26,.5); border-radius:14px; padding:14px 16px; background:rgba(255,122,26,.06); }
+  .back { display:inline-block; margin-top:30px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">BUILD BIZ WITH AI · FREE</div>
+  <h1>ChatGPT exam paper analyst prompt</h1>
+  <p class="lead">Find the topics that keep coming up in your exam, so you study those first.</p>
+
+  <h2>How to use it</h2>
+  <ol>
+    <li>Collect the last 5 to 7 years of question papers for your exam (PDFs or clear photos).</li>
+    <li>Open ChatGPT and attach all of them in one message.</li>
+    <li>Paste the prompt below, fill in your exam and subject, and send.</li>
+  </ol>
+
+  <h2>The prompt</h2>
+<pre id="prompt"><button class="copy" onclick="copyPrompt()">Copy</button>Act as a senior exam paper analyst. I've attached the past question papers for [EXAM NAME], subject [SUBJECT], from [FIRST YEAR] to [LAST YEAR].
+
+1. Read every paper. List each question with its year, marks and the topic/chapter it comes from.
+2. Count how often each topic appeared and how many marks it carried each year.
+3. Look for the setter's habits: topics that come every year, topics that rotate every 2–3 years, and question types that keep repeating (numerical, derivation, theory, diagram, MCQ).
+4. Make one table, sorted from most to least likely:
+   Topic | Chance of coming (%) | Why (how many of the papers it appeared in, last year it came) | Question type | Usual marks
+5. Below the table, give:
+   - The 5 topics I must not skip.
+   - Topics that are "due" because they skipped recent years.
+   - Topics that are rare, so I can study them last.
+   - A short study order for the next [X] days.
+
+Base every number on the papers I gave you. If a paper is missing or unreadable, tell me. Don't invent questions.</pre>
+
+  <h2>Good to know</h2>
+  <div class="note">This is a smart guess from past patterns, not a leak. Exams change, so use the table to decide what to study first, then still cover the rest of the syllabus if you have time. More papers give a better pattern.</div>
+
+  <a class="back" href="./">← Back to all links</a>
+</main>
+<script>
+function copyPrompt() {
+  var t = document.getElementById('prompt').innerText.replace(/^Copy\s*/, '');
+  navigator.clipboard.writeText(t).then(function () { var b = document.querySelector('.copy'); b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); });
+}
+</script>
+</body>
+</html>
