@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI reel editor setup with Google Antigravity · Build Biz With AI</title>
+<meta name="description" content="Set up a free reel-editing engine in Google Antigravity: folder layout, the setup prompt, the 4 free tools (HyperFrames, FFmpeg, Whisper, Edge TTS) and a STYLE.md template.">
+<style>
+  :root { --bg:#0b0b0d; --text:#f5f5f4; --muted:rgba(245,245,244,.6); --or:#ff7a1a; --green:#22c55e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:28px 18px 60px; }
+  a { color:var(--or); }
+  .kicker { font:700 12px ui-monospace,Consolas,monospace; letter-spacing:.3em; color:var(--or); }
+  h1 { font-size:30px; line-height:1.15; margin:8px 0 6px; }
+  p.lead { color:var(--muted); margin:0 0 22px; }
+  pre { background:#141418; border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:52px 18px 18px; white-space:pre-wrap; font:14px/1.7 ui-monospace,Consolas,monospace; color:var(--text); position:relative; }
+  button.copy { position:absolute; top:10px; right:10px; background:var(--or); color:#1a0d02; border:0; border-radius:20px; padding:6px 14px; font-weight:800; cursor:pointer; }
+  h2 { font-size:20px; margin:30px 0 8px; }
+  ol, ul { padding-left:22px; margin:6px 0; } li { margin:5px 0; }
+  code { font-family:ui-monospace,Consolas,monospace; color:var(--or); }
+  .note { border:1px solid rgba(255,122,26,.5); border-radius:14px; padding:14px 16px; background:rgba(255,122,26,.06); }
+  .back { display:inline-block; margin-top:30px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">BUILD BIZ WITH AI · FREE</div>
+  <h1>Free AI reel editor setup (Google Antigravity)</h1>
+  <p class="lead">Let an AI agent set up a reel-editing engine on your computer, then make reels from your raw video or just a topic.</p>
+
+  <h2>1. Get the tools</h2>
+  <ul>
+    <li><a href="https://antigravity.google/" target="_blank" rel="noopener">Google Antigravity</a>: Google's free AI coding agent app (Windows, Mac, Linux). Sign in with a Google account.</li>
+    <li>Turn on command review in its settings if you want it to ask before every terminal command.</li>
+  </ul>
+
+  <h2>2. Make the folder</h2>
+<pre><button class="copy" onclick="copyIt(this)">Copy</button>reel-engine/
+├── raw-videos/        ← your clips
+├── style-reference/   ← 2–3 reels whose style you like
+└── export/            ← finished reels land here</pre>
+
+  <h2>3. Open the folder in Antigravity and paste this</h2>
+<pre><button class="copy" onclick="copyIt(this)">Copy</button>Set up my video engine in this folder. Install and check these free tools:
+- HyperFrames (HTML to video, for animation and text): npx hyperframes init
+- FFmpeg (cuts, trims, export)
+- Whisper (word-by-word captions): pip install openai-whisper
+- Edge TTS (AI voiceover): pip install edge-tts
+Ask me before running each command. When it's done, show me a test render of one clip from raw-videos at 1080x1920, 30 fps, into export/.</pre>
+
+  <h2>4. Teach it your style</h2>
+  <p>Put 2–3 reels you like in <code>style-reference/</code>, then paste:</p>
+<pre><button class="copy" onclick="copyIt(this)">Copy</button>Watch the reels in style-reference/. Write a STYLE.md with their pacing (seconds per cut), caption style (font, size, words per line, position, colors), zoom punches, transitions, colors and sound effects. Save it as a rule for this workspace and follow it for every reel you make.</pre>
+
+  <h2>STYLE.md template</h2>
+<pre><button class="copy" onclick="copyIt(this)">Copy</button># STYLE.md
+## Format
+- 1080x1920, 30 fps, 20–60 s
+## Pacing
+- New shot or zoom every 1.5–2 s
+## Captions
+- Bold sans-serif, 3–4 words at a time, current word highlighted
+- Top third of the screen, away from the Instagram buttons
+## Motion
+- Zoom punch (105–110%) on key words
+- Quick whoosh transitions between sections
+## Colors
+- Background: #0b0b0d · Text: #f5f5f4 · Accent: #ff7a1a
+## Audio
+- Voiceover at -14 LUFS, music 20 dB under the voice
+- Short pop on each new on-screen item</pre>
+
+  <h2>5. Make a reel</h2>
+<pre><button class="copy" onclick="copyIt(this)">Copy</button>Make a reel from [the clips in raw-videos / this audio file / this topic: ...]. Follow STYLE.md. Show me the live preview first, then render to export/.</pre>
+
+  <div class="note">Antigravity's free plan has usage limits, and all four tools are free and open source. Always read a command before you approve it.</div>
+
+  <a class="back" href="./">← Back to all links</a>
+</main>
+<script>
+function copyIt(b) {
+  var t = b.parentElement.innerText.replace(/^Copy\s*/, '');
+  navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); });
+}
+</script>
+</body>
+</html>
