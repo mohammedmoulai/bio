@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude reel machine: the setup prompt · Build Biz With AI</title>
+<meta name="description" content="One prompt that sets up Claude Code to make Instagram reels: animation tools, voice, word-timed captions, your brand, a /reel command, posting and learning from your stats.">
+<style>
+  :root { --bg:#0b0b0d; --text:#f5f5f4; --muted:rgba(245,245,244,.6); --or:#ff7a1a; --green:#22c55e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:28px 18px 60px; }
+  a { color:var(--or); }
+  .kicker { font:700 12px ui-monospace,Consolas,monospace; letter-spacing:.3em; color:var(--or); }
+  h1 { font-size:30px; line-height:1.15; margin:8px 0 6px; }
+  p.lead { color:var(--muted); margin:0 0 22px; }
+  pre { background:#141418; border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:52px 18px 18px; white-space:pre-wrap; font:14px/1.7 ui-monospace,Consolas,monospace; color:var(--text); position:relative; }
+  button.copy { position:absolute; top:10px; right:10px; background:var(--or); color:#1a0d02; border:0; border-radius:20px; padding:6px 14px; font-weight:800; cursor:pointer; }
+  h2 { font-size:20px; margin:30px 0 8px; }
+  ol, ul { padding-left:22px; margin:6px 0; } li { margin:5px 0; }
+  code { font-family:ui-monospace,Consolas,monospace; color:var(--or); }
+  .note { border:1px solid rgba(255,122,26,.5); border-radius:14px; padding:14px 16px; background:rgba(255,122,26,.06); margin-top:14px; }
+  .back { display:inline-block; margin-top:30px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">BUILD BIZ WITH AI · FREE</div>
+  <h1>Claude reel machine: the setup prompt</h1>
+  <p class="lead">Make, post and learn from Instagram reels with Claude Code. Set it up once, then every reel starts with one line.</p>
+
+  <h2>The 7 steps</h2>
+  <ol>
+    <li><b>Install</b> the <a href="https://claude.ai/download" target="_blank" rel="noopener">Claude desktop app</a> (the browser version can't work with files on your computer) and open Claude Code in an empty folder, e.g. <code>reels</code>.</li>
+    <li><b>Prompt:</b> paste the setup prompt below.</li>
+    <li><b>Brand:</b> answer its questions about your colors, font and voice.</li>
+    <li><b>Make:</b> <code>/reel why your agency's proposals get ghosted</code></li>
+    <li><b>Tweak:</b> talk to it like an editor: "make the hook bigger".</li>
+    <li><b>Post:</b> connect an Instagram posting connector (for example vidIQ's) and ask Claude to schedule the reel, as a trial reel if you want non-followers to see it first.</li>
+    <li><b>Learn:</b> ask "how did my reels do?" and have it make more like the winners. This step needs a connector that can read your Instagram stats.</li>
+  </ol>
+
+  <h2>The setup prompt</h2>
+<pre id="p1"><button class="copy" onclick="copyIt(this)">Copy</button>Set this folder up as my Instagram reel studio. Work step by step and ask me before you install anything.
+
+1. Tools: set up Remotion (React video) for animation, FFmpeg for audio and export, a text-to-speech voice (ask me which one), and word-level timestamps (e.g. Whisper) so captions land on each word. Check each one works.
+2. Motion: build a small kit of reusable pieces: animated text pops, scene transitions, a progress bar, an end card with my call to action, and a cover frame. 1080x1920, 30 fps, safe margins for the Instagram buttons.
+3. Quality check: after every render, export stills from each scene, look at them, and fix overlaps, cut-off text and captions that don't match the voice before showing me.
+4. Brand: ask me for my colors, font, voice and call to action, and save them in BRAND.md. Use them for every reel.
+5. Create a /reel command. When I type /reel and a one-line topic:
+   - write a 30–60 s script with a strong first line and show it to me first
+   - record the voice, build every scene, time each caption to its word
+   - check the frames, render to out/, and give me a caption with hashtags
+6. When I ask for a change ("make the hook bigger"), change only that and render again.
+7. Write a short README.md explaining how to use all of this.</pre>
+
+  <div class="note">Claude Code can't post to Instagram or read your stats on its own: steps 6 and 7 need a connector for that. Check every claim in a script before you post it.</div>
+
+  <a class="back" href="./">← Back to all links</a>
+</main>
+<script>
+function copyIt(b) {
+  var t = b.parentElement.innerText.replace(/^Copy\s*/, '');
+  navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); });
+}
+</script>
+</body>
+</html>
