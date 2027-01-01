@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3,000 free APIs (public-apis) · Build Biz With AI</title>
+<meta name="description" content="public-apis on GitHub: a list of about 3,000 free APIs, 1,515 of them with no key. Plus a prompt to have Claude build an app with one.">
+<style>
+  :root { --bg:#0b0b0d; --text:#f5f5f4; --muted:rgba(245,245,244,.6); --or:#ff7a1a; --green:#22c55e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:28px 18px 60px; }
+  a { color:var(--or); }
+  .kicker { font:700 12px ui-monospace,Consolas,monospace; letter-spacing:.3em; color:var(--or); }
+  h1 { font-size:30px; line-height:1.15; margin:8px 0 6px; }
+  p.lead { color:var(--muted); margin:0 0 22px; }
+  h2 { font-size:20px; margin:30px 0 8px; }
+  .big { display:block; text-align:center; background:var(--or); color:#1a0d02; font-weight:800; text-decoration:none; border-radius:14px; padding:16px; font-size:18px; }
+  ul { padding-left:22px; } li { margin:5px 0; }
+  pre { background:#141418; border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:52px 18px 18px; white-space:pre-wrap; font:14px/1.7 ui-monospace,Consolas,monospace; color:var(--text); position:relative; }
+  button.copy { position:absolute; top:10px; right:10px; background:var(--or); color:#1a0d02; border:0; border-radius:20px; padding:6px 14px; font-weight:800; cursor:pointer; }
+  .note { border:1px solid rgba(255,122,26,.5); border-radius:14px; padding:14px 16px; background:rgba(255,122,26,.06); margin-top:14px; }
+  .back { display:inline-block; margin-top:30px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">BUILD BIZ WITH AI · FREE</div>
+  <h1>The $0 store: 3,000 free APIs</h1>
+  <p class="lead">public-apis on GitHub: 507K stars, MIT license. 3,025 APIs listed, 1,515 of them need no key. Checked 2027-01-01.</p>
+
+  <a class="big" href="https://github.com/public-apis/public-apis" target="_blank" rel="noopener">Open public-apis on GitHub →</a>
+
+  <h2>A few to try (no key)</h2>
+  <ul>
+    <li><b>Open-Meteo</b>: weather forecasts (free for non-commercial use)</li>
+    <li><b>CoinGecko</b>: crypto prices</li>
+    <li><b>OpenLigaDB</b>: football scores</li>
+    <li><b>TVMaze</b>: TV shows</li>
+    <li><b>NASA</b>: space data and picture of the day</li>
+    <li><b>Pokéapi</b>, <b>REST Countries</b>, <b>Open Library</b>, <b>Dogs</b> (dog.ceo)</li>
+  </ul>
+
+  <h2>Prompt for Claude</h2>
+<pre><button class="copy" onclick="copyIt(this)">Copy</button>Here's a list of free APIs: https://github.com/public-apis/public-apis
+Build me a weather app. Pick an API from the list that needs no key, check that it still works (and when it was last updated) before you use it, and tell me its usage terms.</pre>
+
+  <div class="note">It's a big list and some entries are old or no longer work. Check each API's own site and terms before you build on it.</div>
+  <a class="back" href="./">← Back to all links</a>
+</main>
+<script>
+function copyIt(b) {
+  var t = b.parentElement.innerText.replace(/^Copy\s*/, '');
+  navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); });
+}
+</script>
+</body>
+</html>
